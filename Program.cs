@@ -18,9 +18,9 @@ public static class Program
         byte[][] cats = await CatLoader.LoadCatsAsync(12, 12);
         Console.WriteLine("Building collage...");
         byte[] collage = MasonryCollageBuilder.BuildJustifiedMasonryCollageJpeg(cats, 1920, 1080);
-        Console.WriteLine("Saving collage...");
-        //Save collage to file
-        File.WriteAllBytes("collage.jpg", collage);
+        Console.WriteLine("Pushing collage...");
+        await CollagePusher.PushCollageAsync(collage);
+        Console.WriteLine("Collage pushed successfully");
 
         return 0;
     }
