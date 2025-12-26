@@ -1,0 +1,40 @@
+# Build artifacts
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userprefs
+
+# VSCode settings
+.vscode/
+
+# Rider settings
+.idea/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Dotnet-generated
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+
+# Local secrets
+secrets.json
+
+# Collage output
+collage.jpg
+
+# NuGet
+*.nupkg
+.nuget/
+
+# Others
+*.swp
+*.tmp
