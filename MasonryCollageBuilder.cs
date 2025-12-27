@@ -10,6 +10,43 @@ using SixLabors.ImageSharp.Processing;
 
 public sealed class MasonryCollageBuilder
 {
+    public static async Task<byte[]> BuildJustifiedMasonryCollageJpegAsync(
+        System.Collections.Concurrent.ConcurrentDictionary<string, byte[]> images,
+        System.Collections.Concurrent.ConcurrentQueue<byte[]> collage_images_queue,
+        int canvasWidth,
+        int desiredCanvasHeight)
+    {
+
+        while(true)
+        {
+            System.Threading.Thread.Sleep(1000);
+            lock (images)
+            {
+                if (images.Count >= 12)
+                {
+                    string[] hashes = images.Keys.Take(12).ToArray();
+
+                    var collageImagesList = new System.Collections.Generic.List<byte[]>();  
+                    foreach (string hash in hashes)
+                    {
+                        if (images.TryRemove(hash, out byte[] imageBytes))
+                        {
+                            collageImagesList.Add(imageBytes);
+                        }
+                    }
+
+                    byte[][] collage_images_array = collageImagesList.ToArray();
+
+                    Console.WriteLine($"Building collage... {collage_images_array.Length} images");
+                    byte[] bytes = BuildJustifiedMasonryCollageJpeg(collage_images_array, canvasWidth, desiredCanvasHeight);
+                    collage_images_queue.Enqueue(bytes);
+                }
+            }
+
+        }
+    }
+
+
     public static byte[] BuildJustifiedMasonryCollageJpeg(
         byte[][] images,
         int canvasWidth,

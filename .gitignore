@@ -38,3 +38,6 @@ collage.jpg
 # Others
 *.swp
 *.tmp
+
+# Debug
+debug/
